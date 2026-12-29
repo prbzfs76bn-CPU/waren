@@ -6,10 +6,10 @@
 <iframe id="f" title="Kundenbewertung" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxsCkl9_o86TydhmCk626uohi5eHxquc8bfFB7BRt85APwcpthl9RP3YjHIy25QrER4/exec?app=waren"></iframe>
 <div id="p" hidden><b>Dein Zettel ist fertig</b><button id="t">Drucken oder teilen</button><a id="o" target="_blank" rel="noopener">PDF öffnen</a><button class="z" id="x">Schließen</button></div>
 <script>{
-const $=i=>document.getElementById(i);let F=null,U='';
+const $=i=>document.getElementById(i);let F=null,U='';const ART='m',K='wv_tok_'+ART,lies=()=>localStorage.getItem(K)||localStorage.getItem('wv_tok')||'';if(ART==='m'&&location.search.includes('start='))location.replace('verwaltung/'+location.search);
 addEventListener('message',e=>{if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;let w=e.source,n=0;while(w&&w!==$('f').contentWindow&&w!==w.parent&&n++<6)w=w.parent;if(w!==$('f').contentWindow)return;const d=e.data||{};
- if(d.wv==='tok?'){let t='';try{t=localStorage.getItem('wv_tok')||''}catch(x){}const p=new URLSearchParams(location.search);e.source.postMessage({wv:'tok',tok:t,name:p.get('n')||'',start:p.get('start')||''},e.origin)}
- if(d.wv==='tok-merken'){if(d.tok&&location.search.includes('start='))history.replaceState(null,'',location.pathname);try{d.tok?localStorage.setItem('wv_tok',String(d.tok).slice(0,100)):localStorage.removeItem('wv_tok')}catch(x){}}
+ if(d.wv==='tok?'){let t='';try{t=lies()}catch(x){}const p=new URLSearchParams(location.search);e.source.postMessage({wv:'tok',tok:t,name:p.get('n')||'',start:p.get('start')||'',art:ART},e.origin)}
+ if(d.wv==='tok-merken'){if(d.tok&&location.search.includes('start='))history.replaceState(null,'',location.pathname);try{d.tok?localStorage.setItem(K,String(d.tok).slice(0,100)):localStorage.removeItem(K)}catch(x){}}
  if(d.wv==='pdf'&&d.data instanceof Blob){e.source.postMessage({wv:'pdf-ok'},e.origin);if(U)URL.revokeObjectURL(U);F=new File([d.data],String(d.name).replace(/[^\w.-]/g,'')||'Zettel.pdf',{type:'application/pdf'});U=URL.createObjectURL(F);$('o').href=U;$('t').hidden=!(navigator.canShare&&navigator.canShare({files:[F]}));$('p').hidden=false}});
 $('t').onclick=()=>navigator.share({files:[F]}).catch(()=>{});$('x').onclick=()=>$('p').hidden=true;
 }</script></body></html>
