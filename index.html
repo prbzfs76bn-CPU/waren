@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Warenverteilung</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Waren"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>html,body{margin:0;height:100%;background:#fff;font:17px/1.4 system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box}#p{position:fixed;inset:auto 0 0;background:#fff;border-top:3px solid #1f4fd8;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:2;box-shadow:0 -8px 30px #0003}#p[hidden]{display:none}#p b{flex:1 1 100%}#p a,#p button{min-height:52px;border-radius:10px;border:2px solid #1f4fd8;background:#1f4fd8;color:#fff;font:700 17px system-ui;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none}#p .z{background:#fff;color:#1f4fd8}</style></head><body>
+<iframe id="f" title="Warenverteilung" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxsCkl9_o86TydhmCk626uohi5eHxquc8bfFB7BRt85APwcpthl9RP3YjHIy25QrER4/exec?app=waren"></iframe>
+<div id="p" hidden><b>Dein Zettel ist fertig</b><button id="t">Drucken oder teilen</button><a id="o" target="_blank" rel="noopener">PDF öffnen</a><button class="z" id="x">Schließen</button></div>
+<script>{
+const $=i=>document.getElementById(i);let F=null,U='';
+addEventListener('message',e=>{if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;let w=e.source,n=0;while(w&&w!==$('f').contentWindow&&w!==w.parent&&n++<6)w=w.parent;if(w!==$('f').contentWindow)return;const d=e.data||{};
+ if(d.wv==='tok?'){let t='';try{t=localStorage.getItem('wv_tok')||''}catch(x){}const p=new URLSearchParams(location.search);e.source.postMessage({wv:'tok',tok:t,name:p.get('n')||'',start:p.get('start')||''},e.origin)}
+ if(d.wv==='tok-merken'){if(d.tok&&location.search.includes('start='))history.replaceState(null,'',location.pathname);try{d.tok?localStorage.setItem('wv_tok',String(d.tok).slice(0,100)):localStorage.removeItem('wv_tok')}catch(x){}}
+ if(d.wv==='pdf'&&d.data instanceof Blob){e.source.postMessage({wv:'pdf-ok'},e.origin);if(U)URL.revokeObjectURL(U);F=new File([d.data],String(d.name).replace(/[^\w.-]/g,'')||'Zettel.pdf',{type:'application/pdf'});U=URL.createObjectURL(F);$('o').href=U;$('t').hidden=!(navigator.canShare&&navigator.canShare({files:[F]}));$('p').hidden=false}});
+$('t').onclick=()=>navigator.share({files:[F]}).catch(()=>{});$('x').onclick=()=>$('p').hidden=true;
+}</script></body></html>
